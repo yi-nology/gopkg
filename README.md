@@ -1,7 +1,7 @@
 # gopkg
 
-> yi-nology 业务侧 Go 共享包——归档仓 [`yi-nology/common`](https://github.com/yi-nology/common) 的 `biz/*` 接档者，
-> 并承接从框架仓改道过来的产品域内核。
+> yi-nology 业务侧 Go 共享包——归档仓 [`yi-nology/common`](https://github.com/yi-nology/common) 的 `biz/*` 接档者、
+> 归档仓 [`yi-nology/sdk`](https://github.com/yi-nology/sdk) 的产品域接档者，并承接从框架仓改道过来的产品域内核。
 
 ## 定位与边界
 
@@ -36,6 +36,8 @@
 | `diagbundle` | 一键诊断支持包骨架：分节注册/遍历、配置白名单摘要与 URL 布尔化、事件截断、审计链校验结果/错误入包 | bianque `internal/service/hostdiag` 下沉（gopkg#17） |
 | `acp` | ACP（Agent Client Protocol）入站桥：stdio 换行分帧 JSON-RPC 2.0 + initialize/session/new/session/prompt 方法路由；宿主交互三方法 `Host` 注入，进程 I/O 可注入 | bianque `internal/acp` 下沉（gopkg#12） |
 | `openaicompat` | OpenAI 兼容 API 网关面：chat/completions 请求/响应/流式帧纯函数映射；事件总线 `EventSource` 与宿主会话 `Host` 双接口注入（不引外部 bus 实现） | bianque `internal/openaicompat` 下沉（gopkg#11） |
+| `usercenter` | 用户中心 HTTP 客户端：Bearer token 换用户详情；二要素未配齐 = 整体关闭零网络 | `yi-nology/sdk/usercenter` 接档 |
+| `baggage` | 应用基础设施装配：Apollo/MySQL/Redis/XXL-Job/Mongo 配置形状 + Init 接线；Enable=false = 该子项关闭，Init 失败逆序回滚 | `yi-nology/sdk/baggage` 接档 |
 
 下沉提案里的 `biz/<x>` 目标包按本仓已废弃 `biz/*` 的约定落顶层 `<x>/`（与 `bot` 提升同律）。
 
@@ -70,6 +72,27 @@ QQ 被动回复窗、钉钉 sessionWebhook、企微 aibot WS ack 这些回投语
 ```diff
 - import "github.com/yi-nology/common/biz/bot"
 + import "github.com/yi-nology/gopkg/bot"
+```
+
+## 迁移自 sdk（2026-11-29 接档）
+
+归档仓 [`yi-nology/sdk`](https://github.com/yi-nology/sdk) 按「机制留框架仓、产品域进本仓」分流：
+
+| sdk 内容 | 分流 | 说明 |
+|---|---|---|
+| `usercenter` | → 本仓 `usercenter` | 产品域客户端；`imroc/req` → 标准库 `net/http`（同 `oidc`）；删 `sync.Once` 全局单例；修 `Data interface{}` 类型断言恒失败的缺陷 |
+| `baggage`（Config + Init） | → 本仓 `baggage` | 配置形状 + 服务接线；删包级全局变量改 `Bundle`；删死代码 Mongo 索引（0 调用方 + i/j 下标缺陷）；删 `IsZap`（库包级 logger 禁全局 zap） |
+| `baggage/conf` 配置加载器 | **不接档** | go-zero configx 副本，已交棒 `oekit/pkg/config` |
+| `middleware/cors` | **不接档** | oekit 策略：直接用 `hertz-contrib/cors`，ekit 不自研（`oekit/middleware/doc.go`） |
+| `middleware/response` | **不接档** | `oekit/middleware.ResponseMiddleware` 已是单源 |
+| `utils/http_client` | **删除** | 空包 |
+
+```diff
+- import "github.com/yi-nology/sdk/usercenter"
++ import "github.com/yi-nology/gopkg/usercenter"
+
+- import "github.com/yi-nology/sdk/baggage"
++ import "github.com/yi-nology/gopkg/baggage"
 ```
 
 ## 开发
