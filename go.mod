@@ -6,8 +6,8 @@ require (
 	github.com/apolloconfig/agollo/v4 v4.4.0
 	github.com/gorilla/websocket v1.5.3
 	github.com/larksuite/oapi-sdk-go/v3 v3.12.2
-	github.com/oekit/concurrency v0.37.0
-	github.com/oekit/pkg v0.61.5
+	github.com/oekit/concurrency v0.51.0
+	github.com/oekit/pkg v0.82.0
 	github.com/open-dingtalk/dingtalk-stream-sdk-go v0.9.1
 	github.com/qiniu/qmgo v1.1.8
 	github.com/redis/go-redis/v9 v9.5.4
