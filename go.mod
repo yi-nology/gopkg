@@ -7,7 +7,7 @@ require (
 	github.com/gorilla/websocket v1.5.3
 	github.com/larksuite/oapi-sdk-go/v3 v3.12.2
 	github.com/oekit/concurrency v0.51.0
-	github.com/oekit/pkg v0.84.0
+	github.com/oekit/pkg v0.85.0
 	github.com/open-dingtalk/dingtalk-stream-sdk-go v0.9.1
 	github.com/qiniu/qmgo v1.1.8
 	github.com/redis/go-redis/v9 v9.5.4
